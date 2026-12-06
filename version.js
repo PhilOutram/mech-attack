@@ -1,8 +1,13 @@
-export const VERSION = "v0.90";
+export const VERSION = "v0.91";
 
 // Newest first. Bump VERSION and prepend an entry on EVERY publish, so the live
 // app always shows exactly what shipped. Dates are YYYY-MM-DD.
 export const CHANGELOG = [
+  {
+    version: "v0.91",
+    date: "2026-12-06",
+    notes: ["Keeps its offline copy when you open other apps on the same site."],
+  },
   {
     version: "v0.90",
     date: "2026-11-22",

@@ -1,7 +1,7 @@
 // Minimal offline-first service worker.
 // Bump the version in CACHE whenever you change the cached files, and keep ASSETS
 // in sync with the files the app needs to work offline.
-const CACHE = "mech-attack-v0.90";
+const CACHE = "mech-attack-v0.91";
 const UNIT_TYPES = [
   "scout-bike", "tank", "heavy-cannon", "artillery", "light-harvester", "light-medic",
 ];
@@ -24,42 +24,42 @@ const SOUND_FILES = [
 const ASSETS = [
   ".",
   "index.html",
-  "styles.css?v=0.90",
-  "app.js?v=0.90",
-  "version.js?v=0.90",
-  "units.js?v=0.90",
-  "game.js?v=0.90",
-  "dialog.js?v=0.90",
-  "maintenance.js?v=0.90",
-  "board.js?v=0.90",
-  "engine.js?v=0.90",
-  "ai.js?v=0.90",
-  "hex.js?v=0.90",
-  "maps.js?v=0.90",
-  "ai-personalities.js?v=0.90",
-  "ai-personalities-multi.js?v=0.90",
-  "rules-config.js?v=0.90",
-  "sound.js?v=0.90",
-  "capture-scene.js?v=0.90",
-  "tips.js?v=0.90",
-  "combat-report.js?v=0.90",
-  "campaign.js?v=0.90",
-  "team-campaigns.js?v=0.90",
-  "team-scenario.js?v=0.90",
-  "team-campaign-2.js?v=0.90",
-  "team-campaign-3.js?v=0.90",
-  "team-campaign-4.js?v=0.90",
-  "counters.js?v=0.90",
-  "difficulty.js?v=0.90",
-  "multiplayer.js?v=0.90",
-  "net.js?v=0.90",
+  "styles.css?v=0.91",
+  "app.js?v=0.91",
+  "version.js?v=0.91",
+  "units.js?v=0.91",
+  "game.js?v=0.91",
+  "dialog.js?v=0.91",
+  "maintenance.js?v=0.91",
+  "board.js?v=0.91",
+  "engine.js?v=0.91",
+  "ai.js?v=0.91",
+  "hex.js?v=0.91",
+  "maps.js?v=0.91",
+  "ai-personalities.js?v=0.91",
+  "ai-personalities-multi.js?v=0.91",
+  "rules-config.js?v=0.91",
+  "sound.js?v=0.91",
+  "capture-scene.js?v=0.91",
+  "tips.js?v=0.91",
+  "combat-report.js?v=0.91",
+  "campaign.js?v=0.91",
+  "team-campaigns.js?v=0.91",
+  "team-scenario.js?v=0.91",
+  "team-campaign-2.js?v=0.91",
+  "team-campaign-3.js?v=0.91",
+  "team-campaign-4.js?v=0.91",
+  "counters.js?v=0.91",
+  "difficulty.js?v=0.91",
+  "multiplayer.js?v=0.91",
+  "net.js?v=0.91",
   "manifest.webmanifest",
   "icon.png",
   "favicon.png",
   "icon-maskable.png",
   "apple-touch-icon.png",
   "splash.jpg",
-  "tiles/tiles.json?v=0.90",
+  "tiles/tiles.json?v=0.91",
   ...TILES.map((t) => `tiles/${t}.png`),
   ...UNIT_TYPES.map((u) => `units/${u}.png`),
   ...TOKEN_TYPES.flatMap((u) => COLOURS.map((colour) => `units/${u}-${colour}.svg`)),
@@ -83,12 +83,16 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
+// Delete only this app's older caches. Every app on philoutram.github.io shares one
+// origin and so one set of caches, and deleting the others would break their offline
+// copies.
+const isOldCache = (name) => name.startsWith("mech-attack-v") && name !== CACHE;
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+        Promise.all(keys.filter(isOldCache).map((k) => caches.delete(k)))
       )
   );
   self.clients.claim();
