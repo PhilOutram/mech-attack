@@ -36,6 +36,7 @@ One page to check at any time: problems not yet solved, decisions waiting for Ph
 - **Ruin art** to replace the placeholder.
 - **Refresh `Unit Table.xlsx`** from the current stats (back it up first).
 - **Engineers building scout posts** that give sight round them (idea, Phil, 1 November 2026; in the ideas log with the other Engineer ideas).
+- **One table board with four 4-player scenarios for the camera game** (Phil, 6 December 2026; thinking only, not urgent): idea 12 in the ideas log.
 - **An AI that knows a mission's objective**, so `tools/team-trials.mjs` can judge the missions that need a plan, and so AI allies help with the objective rather than just fighting.
 
 ## On hold
