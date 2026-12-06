@@ -6,14 +6,14 @@
 // - Same time (co-op): 2 to 4 humans, one device each, on one team against one or two AI sides.
 //   The humans play at the same time; then the AI team takes its turn. The AI starts with more
 //   for each human it faces (see coopSetup).
-import { shapesForSides, MAP_SHAPES, MULTI_SIDE_SHAPES } from "./maps.js?v=0.91";
-import { LEVELS, DEFAULT_LEVEL } from "./difficulty.js?v=0.91";
-import { hostGame, joinGame as joinRemote } from "./net.js?v=0.91";
-import { openGame, joinGame as openJoinedGame } from "./game.js?v=0.91";
-import { PLAYER_COLOURS } from "./board.js?v=0.91";
-import { RULES } from "./rules-config.js?v=0.91";
-import { campaignById, teamPlan } from "./team-campaigns.js?v=0.91";
-import { FACTIONS, HUMAN_TEAM } from "./team-scenario.js?v=0.91";
+import { shapesForSides, MAP_SHAPES, MULTI_SIDE_SHAPES } from "./maps.js?v=0.92";
+import { LEVELS, DEFAULT_LEVEL } from "./difficulty.js?v=0.92";
+import { hostGame, joinGame as joinRemote } from "./net.js?v=0.92";
+import { openGame, joinGame as openJoinedGame } from "./game.js?v=0.92";
+import { PLAYER_COLOURS } from "./board.js?v=0.92";
+import { RULES } from "./rules-config.js?v=0.92";
+import { campaignById, teamPlan } from "./team-campaigns.js?v=0.92";
+import { FACTIONS, HUMAN_TEAM } from "./team-scenario.js?v=0.92";
 
 const MIN_SIDES = 2;
 const MAX_TURN_SIDES = 4;

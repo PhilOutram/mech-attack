@@ -18,6 +18,7 @@ One page to check at any time: problems not yet solved, decisions waiting for Ph
 - **Stopping when an enemy comes into view** (v0.89, provisional details): an ally's units and factories do not stop a move (`docs/rules.md`, fog).
 - **Move and sight details** (v0.88, provisional): Artillery and the Sonic Tank keep their move while every other unit loses 1; the Heavy Cannon drops to move 1; air units see 5, including the Spotter Drone and the Chinook (`docs/rules.md`, "Move and sight").
 - **Capture cutaway** (v0.88): a placeholder drawn in code. Phil to draw the layers (factory wall, door, infantryman, doorway glow) if he wants his own art. The torch and the clang are now recorded CC0 clips from freesound (credited in `CREDITS.md`); the door's groan is still made in code. Levels are a first guess from measured loudness: Phil to say if the weld or clang is too loud or too quiet.
+- **Units only in the unit table** (v0.92): the Fort, Light Factory, Heavy Harvester, Heavy Medic and the Turret that is moved then constructed are listed as ideas on the Units screen, with the spreadsheet's figures. Which, if any, should join the game?
 - **Supply depot** upgrade for sending crystals straight to an ally: Phil is unsure.
 - **Capturing:** should overrunning a factory take longer than one move?
 - **Transporter:** should it fly, as the unit table's A3 Transport does?
@@ -34,7 +35,6 @@ One page to check at any time: problems not yet solved, decisions waiting for Ph
 - **Riding an ally's transport** (approved for the co-op campaigns, 31 October 2026; left on the backlog 1 November 2026).
 - **Up to 8 sides,** once the new colours are drawn. Since v0.84 there are 7 colours (white waits for a map that takes 7 sides); games have at most 6 sides.
 - **Ruin art** to replace the placeholder.
-- **Refresh `Unit Table.xlsx`** from the current stats (back it up first).
 - **Engineers building scout posts** that give sight round them (idea, Phil, 1 November 2026; in the ideas log with the other Engineer ideas).
 - **One table board with four 4-player scenarios for the camera game** (Phil, 6 December 2026; thinking only, not urgent): idea 12 in the ideas log.
 - **An AI that knows a mission's objective**, so `tools/team-trials.mjs` can judge the missions that need a plan, and so AI allies help with the objective rather than just fighting.

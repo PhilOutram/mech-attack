@@ -298,6 +298,18 @@ h1 {
   color: var(--accent);
 }
 
+/* Units from the unit table that are not in the game yet: shown, but quieter. */
+.ideas-intro {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ideas .card {
+  opacity: 0.75;
+  border-style: dashed;
+}
+
 .notes ul {
   margin: 0;
   padding-left: 1.2rem;

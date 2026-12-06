@@ -24,7 +24,7 @@ The design ideas, existing assets and open questions are in `docs/ideas-backlog.
 - Installable PWA with an offline service worker (`sw.js`).
 - Mobile first: it must work on a phone and a tablet held in portrait, as well as a desktop browser.
 - Dark Mars theme: colour tokens are on `:root` in `styles.css`; the title font is Orbitron.
-- `units.js` holds unit stats copied from `Unit Table.xlsx`. `null` means not yet decided.
+- `rules-config.js` is the one source of unit figures. The Units screen (`units.js`) only adds codes, art and descriptions, and takes every figure from the rules; units in `Unit Table.xlsx` that are not in the game are listed there as ideas. The spreadsheet's "Game values" sheet is a dated copy of the game's figures; its Units sheet is Phil's original design table.
 
 ## Every publish
 1. Bump `VERSION` in `version.js` and prepend a `CHANGELOG` entry (newest first, date as YYYY-MM-DD).

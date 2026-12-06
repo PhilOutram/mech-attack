@@ -1,8 +1,17 @@
-export const VERSION = "v0.91";
+export const VERSION = "v0.92";
 
 // Newest first. Bump VERSION and prepend an entry on EVERY publish, so the live
 // app always shows exactly what shipped. Dates are YYYY-MM-DD.
 export const CHANGELOG = [
+  {
+    version: "v0.92",
+    date: "2026-12-06",
+    notes: [
+      "The Units screen now shows the figures the game plays by, taken straight from its rules.",
+      "New on it: the Chinook, Twin Tank, Twin Turret and Crystal Seeder.",
+      "Units from the unit table that the game does not have yet are listed apart, as ideas.",
+    ],
+  },
   {
     version: "v0.91",
     date: "2026-12-06",

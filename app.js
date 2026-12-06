@@ -1,19 +1,19 @@
 // Mech Attack - splash screen with a menu: play against the AI, or the units reference.
-import { VERSION, CHANGELOG } from "./version.js?v=0.91";
-import { GROUPS, STATS, UNITS, NOTES } from "./units.js?v=0.91";
-import { openGame, hasSavedGame, savedLink, recentMaps, newMapId } from "./game.js?v=0.91";
-import { confirmDialog } from "./dialog.js?v=0.91";
-import { showTip, resetTips } from "./tips.js?v=0.91";
-import { RULES } from "./rules-config.js?v=0.91";
-import { MISSIONS, missionsDone, missionRanks } from "./campaign.js?v=0.91";
-import { LEVELS, levelById, storedLevel, storeLevel } from "./difficulty.js?v=0.91";
-import { MAP_SIZES, MAP_SHAPES, shapeBlocks } from "./maps.js?v=0.91";
+import { VERSION, CHANGELOG } from "./version.js?v=0.92";
+import { GROUPS, STATS, UNIT_SHEET, IDEAS, notes } from "./units.js?v=0.92";
+import { openGame, hasSavedGame, savedLink, recentMaps, newMapId } from "./game.js?v=0.92";
+import { confirmDialog } from "./dialog.js?v=0.92";
+import { showTip, resetTips } from "./tips.js?v=0.92";
+import { RULES } from "./rules-config.js?v=0.92";
+import { MISSIONS, missionsDone, missionRanks } from "./campaign.js?v=0.92";
+import { LEVELS, levelById, storedLevel, storeLevel } from "./difficulty.js?v=0.92";
+import { MAP_SIZES, MAP_SHAPES, shapeBlocks } from "./maps.js?v=0.92";
 import {
   wireMultiplayer, showTeamSetup, rejoinGame, resumeHosted,
-} from "./multiplayer.js?v=0.91";
-import { TEAM_CAMPAIGNS, teamMissionsDone } from "./team-campaigns.js?v=0.91";
-import { unitImage } from "./board.js?v=0.91";
-import { watchMaintenance } from "./maintenance.js?v=0.91";
+} from "./multiplayer.js?v=0.92";
+import { TEAM_CAMPAIGNS, teamMissionsDone } from "./team-campaigns.js?v=0.92";
+import { unitImage } from "./board.js?v=0.92";
+import { watchMaintenance } from "./maintenance.js?v=0.92";
 
 // Register the service worker so the app is installable and works offline.
 // The relative path resolves correctly on the GitHub Pages /<slug>/ subpath.
@@ -25,7 +25,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-const SIZE_NAMES = { L: "Light", H: "Heavy" };
 
 // Sound effects from freesound.org, all Creative Commons 0 (see CREDITS.md).
 const SOUND_CREDITS = [
@@ -405,35 +404,71 @@ function showSplash() {
   refreshMenu();
 }
 
+// The units screen: every game unit with its figures from the rules, then the units in the
+// unit table that are not in the game yet.
 function renderUnits() {
   const list = document.getElementById("unit-list");
-  list.innerHTML = GROUPS.map((g) => {
-    const members = UNITS.filter((unit) => unit.code.startsWith(g.prefix));
+  const groups = GROUPS.map((g) => {
+    const members = UNIT_SHEET.filter((entry) => entry.code.startsWith(g.prefix));
     return (
       `<section class="group"><h2>${g.name}</h2>` +
-      `<div class="cards">${members.map(unitCard).join("")}</div></section>`
+      `<div class="cards">${members.map(gameUnitCard).join("")}</div></section>`
     );
-  }).join("");
+  });
+  const ideas =
+    `<section class="group ideas"><h2>Not in the game yet</h2>` +
+    "<p class=\"ideas-intro\">Units from the unit table that the game does not have yet, " +
+    "with the table's figures.</p>" +
+    `<div class="cards">${IDEAS.map(ideaCard).join("")}</div></section>`;
+  list.innerHTML = groups.join("") + ideas;
 
   document.getElementById("notes-list").innerHTML =
-    NOTES.map((n) => `<li>${n}</li>`).join("");
+    notes(RULES).map((n) => `<li>${n}</li>`).join("");
 }
 
-function unitCard(unit) {
-  const art = unit.icon
-    ? `<img src="units/${unit.icon}" alt="" loading="lazy" />`
-    : `<span class="placeholder">${unit.code}</span>`;
-  const stats = STATS.map(
-    (s) => `<div class="stat"><dt>${s.label}</dt><dd>${statText(unit[s.key])}</dd></div>`
-  ).join("");
-  const abilities = unit.abilities ? `<p class="abilities">${unit.abilities}</p>` : "";
+function gameUnitCard(entry) {
+  const stats = RULES.units[entry.type];
+  const range = stats.range
+    ? (stats.range[0] === stats.range[1] ? `${stats.range[0]}` : stats.range.join("-")) : null;
+  return unitCard({
+    code: entry.code,
+    name: stats.name,
+    tags: `${entry.role} &middot; ${unitClass(stats)}`,
+    art: `<img src="units/${entry.icon}" alt="" loading="lazy" />`,
+    figures: { ...stats, range },
+    about: entry.about(RULES),
+  });
+}
 
+function ideaCard(idea) {
+  return unitCard({
+    code: idea.code,
+    name: idea.name,
+    tags: `${idea.role} &middot; ${idea.size} &middot; idea`,
+    art: `<span class="placeholder">${idea.code}</span>`,
+    figures: idea,
+    about: idea.about,
+  });
+}
+
+// Light, heavy (needs Heavy works) or air (needs an Airfield).
+function unitClass(stats) {
+  if (stats.air) return "Air: needs an Airfield";
+  if (stats.needs === "heavyWorks") return "Heavy: needs Heavy works";
+  return "Light";
+}
+
+function unitCard({ code, name, tags, art, figures, about }) {
+  const stats = STATS.map(
+    (s) => `<div class="stat"><dt>${s.label}</dt><dd>${statText(figures[s.key])}</dd></div>`
+  ).join("");
+  const abilities = about ? `<p class="abilities">${about}</p>` : "";
   return (
     `<article class="card">` +
     `<div class="art">${art}</div>` +
     `<div class="info">` +
-    `<h3><span class="code">${unit.code}</span>${unit.name}</h3>` +
-    `<p class="tags">${unit.type} &middot; ${SIZE_NAMES[unit.size]}</p>` +
+    `<h3><span class="code">${code}</span>${name}</h3>` +
+    `<p class="tags">${tags}</p>` +
     `<dl class="stats">${stats}</dl>${abilities}` +
     `</div></article>`
   );
