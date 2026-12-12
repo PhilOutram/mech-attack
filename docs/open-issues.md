@@ -45,6 +45,7 @@ One page to check at any time: problems not yet solved, decisions waiting for Ph
 
 ## Where else to look
 
+- `docs/units.md`: the unit roster, art status, measurements and unit decisions in one place.
 - `docs/ideas-backlog.md`: every idea, the measurements behind it and the parked ideas.
 - `docs/rules.md`: the rules, with every provisional choice marked.
 - `docs/multiplayer.md`: multiplayer rules still to decide, at the end.
