@@ -785,19 +785,22 @@ function artilleryDrill(ctx) {
 // ---------------------------------------------------------------------------------------
 // Movement
 
-// Cost of entering each hex as the AI knows it. Unexplored hexes count as plain.
-function entryCost(view, k) {
+// Cost of entering each hex as the AI knows it. Unexplored hexes count as plain. A unit's own
+// terrainCosts stat (if any) overrides the terrain's cost.
+function entryCost(view, k, own) {
   if (!view.map.hexes[k]) return null;
   const terrain = view.map.hexes[k].terrain || "plain";
+  if (own && own[terrain] !== undefined) return own[terrain];
   return view.rules.terrain[terrain].moveCost;
 }
 
-// Movement cost from every hex to the nearest goal hex, ignoring units.
-function distanceField(view, goals) {
+// Movement cost from every hex to the nearest goal hex, ignoring units, for a unit with the
+// given terrainCosts.
+function distanceField(view, goals, own) {
   const field = {};
   const open = [];
   for (const g of goals) {
-    if (entryCost(view, g) === null || field[g] === 0) continue;
+    if (entryCost(view, g, own) === null || field[g] === 0) continue;
     field[g] = 0;
     open.push(g);
   }
@@ -805,9 +808,9 @@ function distanceField(view, goals) {
     let best = 0;
     for (let i = 1; i < open.length; i++) if (field[open[i]] < field[open[best]]) best = i;
     const current = open.splice(best, 1)[0];
-    const step = entryCost(view, current);
+    const step = entryCost(view, current, own);
     for (const next of neighbourKeys(current)) {
-      if (entryCost(view, next) === null) continue;
+      if (entryCost(view, next, own) === null) continue;
       const cost = field[current] + step;
       if (field[next] !== undefined && field[next] <= cost) continue;
       if (field[next] === undefined) open.push(next);
@@ -967,7 +970,7 @@ function bestMove(ctx) {
     if (!goals || !goals.length) continue;
     const reach = reachableHexes(view, unit.id);
     if (!Object.keys(reach).length) continue;
-    const field = distanceField(view, goals);
+    const field = distanceField(view, goals, unitStats(view, unit).terrainCosts);
     const seeder = isSeeder(view, unit);
     const careful = seeder || gatherers(ctx).includes(unit);
     const unloading = careful && (unit.carrying > 0 ||

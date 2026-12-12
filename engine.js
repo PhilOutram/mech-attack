@@ -245,6 +245,16 @@ function terrainRules(state, k) {
   return state.rules.terrain[terrain || "plain"];
 }
 
+// Move points a ground unit pays to enter hex k: the terrain's cost, unless the unit's own
+// terrainCosts stat sets another for that terrain (for example Infantry climbing mountains).
+// null means the unit cannot enter.
+function entryCostFor(state, unit, k) {
+  const own = unitStats(state, unit).terrainCosts;
+  const terrain = terrainOf(state, k) || "plain";
+  if (own && own[terrain] !== undefined) return own[terrain];
+  return terrainRules(state, k).moveCost;
+}
+
 // Air units get no cover from the ground below them.
 export function defenceOf(state, unit) {
   const stats = unitStats(state, unit);
@@ -512,7 +522,7 @@ function moveCostFor(state, unit, byHex = occupancy(state), avoidCrystals = fals
   if (unitStats(state, unit).air) return (k) => (state.map.hexes[k] ? PATH_SCALE : null);
   return (k) => {
     if (!state.map.hexes[k] || (avoidCrystals && state.crystals[k])) return null;
-    const cost = terrainRules(state, k).moveCost;
+    const cost = entryCostFor(state, unit, k);
     if (cost === null) return null;
     const other = byHex[k];
     if (other && other.owner !== unit.owner) return null;
@@ -1090,7 +1100,7 @@ function applyMove(state, { unitId, to }, actor) {
   let spent = 0;
   for (let i = 0; i < route.path.length; i++) {
     const k = route.path[i];
-    const cost = flies ? 1 : terrainRules(state, k).moveCost;
+    const cost = flies ? 1 : entryCostFor(state, unit, k);
     const other = byHex[k];
     if (!flies && other && other.owner !== unit.owner && !entering(k)) {
       stoppedBy = "unit";

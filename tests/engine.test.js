@@ -176,6 +176,18 @@ describe("movement", () => {
     assert.equal(reach["1,-1"], undefined);
   });
 
+  test("a unit's own terrainCosts override the terrain's move cost", () => {
+    const terrain = { "0,-1": "mountain", "0,-2": "mountain", "1,-1": "rocky" };
+    const units = { infantry: { ...testRules().units.infantry, terrainCosts: { mountain: 2, rocky: 1 } } };
+    const s = scenario({ units: [unit("i", "infantry", BLUE, "0,0")], terrain, rules: { units } });
+    const reach = reachableHexes(viewFor(s, BLUE), "i");
+    assert.equal(reach["0,-1"], 2, "a mountain costs this unit 2");
+    assert.equal(reach["0,-2"], undefined, "a second mountain is beyond its move of 3");
+    assert.equal(reach["1,-1"], 1, "rocky ground costs it 1");
+    const after = applyAction(s, { type: "move", unitId: "i", to: "0,-1" }, BLUE);
+    assert.equal(after.units.i.at, "0,-1");
+  });
+
   test("friendly units can be passed through but not stopped on", () => {
     const s = scenario({ units: [tank, unit("f", "scoutBike", BLUE, "0,-1")] });
     const reach = reachableHexes(viewFor(s, BLUE), "a");
