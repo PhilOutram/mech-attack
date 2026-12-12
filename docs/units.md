@@ -66,13 +66,14 @@ Units in Phil's spreadsheet that are not in the game: Fort, Light Factory, Heavy
 
 ## What the measurements say
 
-Every one of these was measured before v0.88 cut moves and sight, so all need running again (see next steps).
+Measured again on v0.92, 12 December 2026. Summary and the first tests of new abilities: `docs/balance/unit-roles.md`.
 
-- **Infantry rush is the strongest strategy.** Evolved AIs build Infantry for about half their units and beat the hand-tuned AI about 80% of the time. It survived Infantry move 2.
-- **Ground units form a cost ladder.** The bigger, dearer unit wins almost every duel. Three-way rings come mostly from the air layer (Jeep beats helicopter, helicopter beats ground, ground beats Jeep), from range against units that cannot move, and from particular ground such as a mountain pass (`docs/balance/unit-rings.md`).
-- **Attack Helicopter** is the best answer to 7 of 19 enemy types even after two nerfs.
-- **Tank** may be a little strong. Defence 20 halves it; smaller steps change nothing, because combat works by thresholds. Phil to choose.
-- **Hardly used:** Twin Turret, Transporter, Chinook, Fighter, Blast Cannon, Sonic Tank. All are candidates for retiring (`docs/balance/unit-use.md`). Phil chose on 1 November 2026 to play games out before deciding.
+- **Turret is the strongest unit to lean on** (76% of decided games), helped by moves stopping when an enemy comes into view. Tank 64%, Twin Tank 57%.
+- **Infantry are still the most built fighting unit**, and winners build far more of them than losers.
+- **Heavy works is almost never bought** (0.24 a game), so the heavy units hardly appear. Heavy Cannon at move 1 has dropped out of use.
+- **Weakest to lean on:** Crystal Seeder 10%, Blast Cannon 26%, Light Medic 32%. Never built by the evolved AI: Transporter, Chinook, Crystal Seeder.
+- **Ground units form a cost ladder.** The bigger, dearer unit wins almost every duel. Three-way rings come almost only through the air layer (`docs/balance/unit-rings.md`).
+- **Attack Helicopter** is still the best average answer (0.65).
 
 ## Battle Isle comparison
 
@@ -91,8 +92,11 @@ Full research in `docs/battle-isle.md`, including a unit-by-unit table against B
 5. Per-team caps for 8 players: which units, how many, and is there a super-unit per team?
 6. Escalation: are Heavy works and Airfield enough, or should Heavy works build heavier versions of existing units (ideas log, 31 October 2026)?
 7. Should the Infantry Squad and Transporter drafts replace the placeholders?
+8. Movement types and the roles in `docs/balance/unit-roles.md`: Infantry climb mountains, light wheels slowed by rocky ground, tracks not slowed, a weaker Turret.
 
 ## Tools for unit balance
+
+Unit trials can be limited to some units with `--units infantry,tank`. A unit's `terrainCosts` stat (for example `{ "mountain": 2 }`) changes what terrain costs it to enter; no unit has one yet.
 
 All are Node scripts in this repo sharing `engine.js` and `rules-config.js`. They run in a cloud Claude session as well as on Phil's PC.
 
@@ -109,7 +113,7 @@ All are Node scripts in this repo sharing `engine.js` and `rules-config.js`. The
 
 ## Next steps (proposed)
 
-1. Run the unit measurements again on v0.92 (matchups, duels, unit trials, unit use) and update `counters.js` and `docs/balance/`.
-2. Phil decides on the retirements and the Tank, using those fresh numbers.
+1. Done 12 December 2026: unit measurements re-run on v0.92. `counters.js` still waits for a publish.
+2. Phil agrees the roles and abilities proposed in `docs/balance/unit-roles.md`, and decides on retirements and the Tank.
 3. Settle per-team caps and the 8th colour, then add caps to `rules-config.js`.
 4. Art: copy the Infantry and Transporter drafts into the repo; draw the Twin Tank, Chinook and Crystal Seeder; bold-line pass on every token.

@@ -4,7 +4,8 @@
 // same personality unchanged. Seats, first player and maps (every shape) vary from game to
 // game.
 // Usage (from the project folder): node tools/unit-trials.mjs [--games 40] [--seed 1]
-//   [--out docs/balance/unit-trials.md] [--set rule=value ...]
+//   [--out docs/balance/unit-trials.md] [--set rule=value ...] [--units infantry,tank]
+//   --units  trial only these unit types (keys in rules-config.js)
 // Reported for each unit: the favouring side's win rate, how many of the unit it built a
 // game, enemy units each one destroyed (shots that finished a unit off), and how many of
 // those built were lost.
@@ -41,6 +42,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 2) {
     const name = argv[i].replace(/^--/, "");
     if (name === "set") options.set.push(argv[i + 1]);
+    else if (name === "units") options.only = argv[i + 1].split(",");
     else options[name] = name === "out" ? argv[i + 1] : Number(argv[i + 1]);
   }
   return options;
@@ -95,7 +97,7 @@ function play({ rules, map, seed, firstPlayer, personalities, favouredSeat, type
   return { winner: state.result.winner, ...record };
 }
 
-export function unitTrials({ games, seed, rules = RULES, log = () => {} }) {
+export function unitTrials({ games, seed, rules = RULES, only = null, log = () => {} }) {
   const random = seededRandom(seed);
   const shapes = Object.keys(MAP_SHAPES);
   const maps = new Map();
@@ -107,7 +109,7 @@ export function unitTrials({ games, seed, rules = RULES, log = () => {} }) {
     return maps.get(id);
   };
   const types = Object.keys(rules.units).filter((t) =>
-    rules.units[t].cost !== null && t !== "lightHarvester");
+    rules.units[t].cost !== null && t !== "lightHarvester" && (!only || only.includes(t)));
   const rows = [];
   for (const type of types) {
     const totals = { wins: 0, decided: 0, built: 0, kills: 0, lost: 0 };
